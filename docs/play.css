@@ -1,0 +1,53 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #120e22; color: #e2e2f2; font-family: ui-monospace, Menlo, Consolas, monospace; }
+body { min-height: 100dvh; }
+
+main {
+  display: grid;
+  gap: 12px;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "stage stage" "left right" "menu menu" "help help";
+}
+.stage { grid-area: stage; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+canvas { width: 320px; height: 288px; image-rendering: pixelated; background: #000; border: 2px solid #3a345a; box-sizing: content-box; }
+#status { min-height: 1.4em; font-size: 13px; color: #e0a028; margin-top: 4px; }
+
+.pad { display: flex; flex-direction: column; gap: 8px; }
+.left { grid-area: left; }
+.right { grid-area: right; }
+.menu { grid-area: menu; display: flex; gap: 8px; justify-content: center; }
+button {
+  font: inherit; color: #e2e2f2; background: #2a2448; border: 2px solid #7a7696; border-radius: 12px;
+  min-height: 46px; padding: 6px 14px; cursor: pointer;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+button.flipper { min-height: 96px; font-size: 20px; background: #6a1828; border-color: #e03c3c; }
+button.down, button:active { filter: brightness(1.6); }
+button:focus-visible { outline: 2px solid #ffe896; outline-offset: 2px; }
+
+.help { grid-area: help; font-size: 13px; line-height: 1.6; max-width: 480px; justify-self: center; }
+h1 { color: #ffe896; font-size: 20px; margin-bottom: 6px; }
+table { border-collapse: collapse; margin-bottom: 8px; }
+th { text-align: left; font-weight: normal; color: #a8a4c0; padding-right: 14px; vertical-align: top; }
+kbd { border: 1px solid #7a7696; border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+p { margin-bottom: 8px; }
+a { color: #8acaff; }
+.small-print { color: #a8a4c0; font-size: 12px; }
+
+/* wide screens and phones on their side: controls flank the game */
+@media (orientation: landscape) and (min-width: 560px) {
+  main {
+    grid-template-columns: minmax(84px, 1fr) auto minmax(84px, 1fr);
+    grid-template-areas: "left stage right" "left menu right" "help help help";
+    align-items: end;
+  }
+  .pad { align-self: stretch; justify-content: flex-end; }
+}
+/* with a mouse and keyboard the touch buttons are not needed */
+@media (hover: hover) and (pointer: fine) {
+  .pad { display: none; }
+  main { grid-template-columns: 1fr; grid-template-areas: "stage" "menu" "help"; }
+}

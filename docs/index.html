@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Raven Keep</title>
+<meta name="description" content="A two-level pinball game for the Game Boy Color, playable in the browser.">
+<meta name="theme-color" content="#120e22">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><circle cx='4' cy='4' r='3' fill='%23a8b0c8'/></svg>">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<main>
+  <div class="stage">
+    <canvas id="screen" width="160" height="144" aria-label="Raven Keep game screen"></canvas>
+    <p id="status" role="status">Loading...</p>
+  </div>
+
+  <div class="pad left">
+    <button data-key="Up" class="small">Ward</button>
+    <button data-key="Left" class="flipper">Flip</button>
+    <button data-key="Down" class="small">Launch</button>
+  </div>
+
+  <div class="pad right">
+    <button data-key="B" class="small">Ward</button>
+    <button data-key="A" class="flipper">Flip</button>
+    <button data-key="Select" class="small">Nudge</button>
+  </div>
+
+  <div class="menu">
+    <button data-key="Start">Start / Pause</button>
+    <button id="sound" type="button" aria-pressed="true">Sound on</button>
+  </div>
+
+  <section class="help">
+    <h1>Raven Keep</h1>
+    <table>
+      <tr><th>Left flippers</th><td><kbd>Z</kbd> <kbd>&larr;</kbd> <kbd>Left Shift</kbd></td></tr>
+      <tr><th>Right flippers</th><td><kbd>/</kbd> <kbd>&rarr;</kbd> <kbd>Right Shift</kbd></td></tr>
+      <tr><th>Launch</th><td>hold and release <kbd>Space</kbd> or <kbd>&darr;</kbd></td></tr>
+      <tr><th>Wards</th><td><kbd>A</kbd> left, <kbd>L</kbd> right (hold)</td></tr>
+      <tr><th>Nudge</th><td><kbd>N</kbd></td></tr>
+      <tr><th>Start, pause</th><td><kbd>Enter</kbd></td></tr>
+    </table>
+    <p>Knock down a bank of three shields to charge a ward. Take a stair to the
+    Keep, light the Dungeon and lock balls there to start a Siege.</p>
+    <p class="small-print">An original game for the Game Boy Color.
+    <a href="https://github.com/BenDTU/black-knight-gbc">Source and ROM</a>.
+    Runs on the <a href="https://github.com/joamag/boytacean">Boytacean</a>
+    emulator (<a href="vendor/boytacean/LICENSE">Apache 2.0</a>).</p>
+  </section>
+</main>
+<script type="module" src="play.js"></script>
+</body>
+</html>

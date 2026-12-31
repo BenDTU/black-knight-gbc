@@ -8,7 +8,11 @@ ROM := ravenkeep.gbc
 CFLAGS := -msm83 --disable-warning 182 --opt-code-speed --max-allocs-per-node 20000 -Isrc -I$(BUILD)
 OBJS := $(addprefix $(BUILD)/,crt0.rel main.rel physics.rel rules.rel sound.rel gen.rel)
 
-all: $(ROM)
+all: $(ROM) docs/ravenkeep.gbc
+
+# the copy the browser version (GitHub Pages, served from docs/) loads
+docs/ravenkeep.gbc: $(ROM)
+	cp $< $@
 
 $(BUILD)/gen.h $(BUILD)/gen.c: tools/gen.py
 	$(PYTHON) tools/gen.py $(BUILD)

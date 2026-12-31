@@ -9,7 +9,10 @@ endorsed by any pinball maker.
 
 ## Play
 
-Load `ravenkeep.gbc` in a Game Boy Color emulator or on a flash cart. The
+**In a browser:** <https://bendtu.github.io/black-knight-gbc/> works with a
+keyboard (the keys are listed on the page) or with touch buttons on a phone.
+
+**On a Game Boy Color or an emulator:** load `ravenkeep.gbc` in a Game Boy Color emulator or on a flash cart. The
 cartridge type is MBC5 with battery RAM, which holds the high score.
 
 | Button        | Action                                   |
@@ -33,6 +36,15 @@ Goals, in short:
 
 The full rules, and how they relate to the reference machine, are in
 [docs/DESIGN.md](docs/DESIGN.md).
+
+The browser version is a static page in `docs/`, served by GitHub Pages. It
+runs the same ROM on the [Boytacean](https://github.com/joamag/boytacean)
+emulator (Apache 2.0, copied into `docs/vendor/`). `make` refreshes
+`docs/ravenkeep.gbc`. To try the page locally:
+
+```bash
+python3 -m http.server --directory docs
+```
 
 ## Build
 
@@ -69,6 +81,7 @@ checks the rules one by one.
 | `tools/gen.py` | table geometry, art, collision and flipper maps  |
 | `src/`         | startup code, physics, rules, sound, video       |
 | `tests/`       | emulator harness and rule tests                  |
+| `docs/`        | design notes and the browser version             |
 
 The header includes the standard boot logo bytes, which the console requires
 before it will start any cartridge.
